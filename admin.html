@@ -76,12 +76,12 @@
       </div>
       <h1 class="font-serif-academic text-xl font-bold text-[#0f294a] mb-2">Python Server Required</h1>
       <p class="text-sm text-slate-600 leading-relaxed mb-5">
-        Admin login security ke liye Python server zaroori hai. Terminal mein ye command run karein aur phir <strong>http://127.0.0.1:8000/admin</strong> kholein:
+        Online static hosting (jaise Vercel) par Python backend nahi chalta. Admin login aur live editing ke liye apne PC par <strong>python server.py</strong> run karke <strong>http://127.0.0.1:8000/admin</strong> kholein — ya <strong>Render</strong> par deploy karein:
       </p>
       <code class="block bg-slate-900 text-emerald-300 text-xs px-4 py-3 rounded-xl font-mono mb-5">
         python server.py
       </code>
-      <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f294a] text-white text-xs font-semibold">
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f294a] text-white text-xs font-semibold">
         <i class="fa-solid fa-arrow-left"></i> Back to Student Portal
       </a>
     </div>
@@ -493,6 +493,15 @@
     async function checkSession() {
       try {
         const res = await fetch("/api/admin/me", { cache: "no-store" });
+        if (!res.ok) {
+          showOnlyView("serverRequiredView");
+          return;
+        }
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          showOnlyView("serverRequiredView");
+          return;
+        }
         const data = await res.json();
         if (data.authenticated) {
           document.getElementById("adminUserLabel").textContent = data.username;

@@ -154,7 +154,7 @@
           </button>
         </form>
 
-        <p id="lookupError" class="hidden mt-4 text-xs font-medium text-rose-200 bg-rose-500/20 border border-rose-400/35 rounded-lg px-4 py-2 inline-block"></p>
+        <p id="lookupError" class="hidden mt-4 text-xs font-medium text-rose-200 bg-rose-500/20 border border-rose-400/35 rounded-lg px-4 py-2"></p>
 
         <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
           <span class="text-slate-400">Sample Roll No:</span>
@@ -373,6 +373,7 @@
     const PASS_MARKS = 40;
     const STORAGE_KEY = "arya_students_v2";
     let apiMode = false;
+    let staticStudents = null;
     let currentStudent = null;
 
     const demoFallback = [
@@ -411,7 +412,26 @@
             return;
           }
         } catch (err) {
-          // Offline preview fallback
+          // Try static students.json next (for Vercel / GitHub Pages / Netlify)
+        }
+
+        try {
+          const jsonRes = await fetch("./students.json", { cache: "no-store" });
+          if (jsonRes.ok) {
+            const data = await jsonRes.json();
+            if (Array.isArray(data)) {
+              staticStudents = data;
+              const total = data.length;
+              const passed = data.filter((s) => s.status === "Pass" || s.grade !== "Fail").length;
+              const rate = total ? Math.round((passed / total) * 1000) / 10 : 0;
+              badge.className = "inline-flex items-center gap-1.5 text-emerald-300 font-medium";
+              badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Results Published Live';
+              setStatsUI(total, passed, rate);
+              return;
+            }
+          }
+        } catch (err) {
+          // Offline preview fallback below
         }
       }
 
@@ -454,10 +474,13 @@
       const box = document.getElementById("lookupError");
       box.textContent = msg;
       box.classList.remove("hidden");
+      box.classList.add("inline-block");
     }
 
     function hideError() {
-      document.getElementById("lookupError").classList.add("hidden");
+      const box = document.getElementById("lookupError");
+      box.classList.add("hidden");
+      box.classList.remove("inline-block");
     }
 
     function quickSearch(roll) {
@@ -493,8 +516,9 @@
           return;
         }
 
-        // Offline demo fallback
-        const match = getLocalStudents().find((s) => String(s.roll || "").toLowerCase() === roll.toLowerCase());
+        // Static host (Vercel / Netlify / GitHub Pages) or offline fallback
+        const sourceList = Array.isArray(staticStudents) ? staticStudents : getLocalStudents();
+        const match = sourceList.find((s) => String(s.roll || "").toLowerCase() === roll.toLowerCase());
         if (!match) {
           clearResultView();
           showError(`No result found for Roll Number "${roll.toUpperCase()}".`);
