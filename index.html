@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Portal | Arya College of Engineering, Jaipur</title>
+
+  <!-- Tailwind CSS v4 Play CDN -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --arya-navy: #0f294a;
+      --arya-gold: #c9962b;
+      --arya-gold-light: #e7c268;
+      --arya-bg: #f4f6f9;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--arya-bg);
+      color: #1e293b;
+    }
+    .font-serif-academic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .hero-pattern {
+      background-color: var(--arya-navy);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(201, 150, 43, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.14), transparent 40%),
+        linear-gradient(135deg, #0b1f3a 0%, #0f294a 55%, #163b6b 100%);
+    }
+    .gold-rule {
+      background: linear-gradient(90deg, transparent, var(--arya-gold), var(--arya-gold-light), var(--arya-gold), transparent);
+      height: 3px;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      body > *:not(#marksheetModal) {
+        display: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #marksheetModal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #marksheetCard {
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border-width: 6px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Strip -->
+  <div class="no-print bg-[#091a31] text-slate-300 text-[11px] py-1.5 border-b border-amber-500/30">
+    <div class="max-w-4xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
+      <span><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i>SP-40, RIICO Industrial Area, Kukas, Jaipur, Rajasthan</span>
+      <span id="modeBadge" class="inline-flex items-center gap-1.5 text-amber-300 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        Student Portal
+      </span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-full bg-[#0f294a] border-2 border-[#c9962b] flex items-center justify-center text-[#f4d78a] font-serif-academic font-extrabold text-sm shrink-0">
+          ACE
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif-academic font-bold text-base sm:text-lg text-[#0f294a] leading-tight truncate">
+            Arya College of Engineering
+          </h1>
+          <p class="text-[11px] text-slate-500 font-medium tracking-wide uppercase truncate">
+            Student Examination Result Portal
+          </p>
+        </div>
+      </div>
+
+      <a id="adminLink" href="/admin" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#0f294a] bg-slate-50 hover:bg-[#0f294a] text-slate-700 hover:text-white text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-shield-halved text-[11px]"></i>
+        <span>Admin Login</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1">
+    <!-- Hero Search -->
+    <section class="no-print hero-pattern text-white">
+      <div class="max-w-4xl mx-auto px-4 py-14 sm:py-18 text-center">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-400/40 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-4">
+          <i class="fa-solid fa-graduation-cap text-amber-300"></i>
+          Annual Examination &bull; 2026
+        </span>
+
+        <h2 class="font-serif-academic text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+          Check Your Result
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+          Apna <strong>Roll Number</strong> daalein aur official Statement of Grades &amp; Marks dekhein ya PDF print karein.
+        </p>
+
+        <form onsubmit="handleResultLookup(event)" class="max-w-xl mx-auto bg-white p-2 rounded-2xl shadow-xl shadow-black/25 flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-id-card text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm"></i>
+            <input
+              type="text"
+              id="rollInput"
+              required
+              autocomplete="off"
+              placeholder="Enter Roll Number (e.g. 26E1ARTCS101)"
+              class="w-full pl-11 pr-4 py-3 rounded-xl text-slate-900 placeholder-slate-400 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#c9962b]/50"
+            >
+          </div>
+          <button
+            type="submit"
+            id="btnLookup"
+            class="px-6 py-3 rounded-xl bg-[#c9962b] hover:bg-[#b58420] text-[#091a31] font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
+          >
+            <span>Get Result</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </form>
+
+        <p id="lookupError" class="hidden mt-4 text-xs font-medium text-rose-200 bg-rose-500/20 border border-rose-400/35 rounded-lg px-4 py-2 inline-block"></p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span class="text-slate-400">Sample Roll No:</span>
+          <button type="button" onclick="quickSearch('26E1ARTCS101')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-mono text-[11px] cursor-pointer transition">26E1ARTCS101</button>
+          <button type="button" onclick="quickSearch('26E1ARTCS102')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-mono text-[11px] cursor-pointer transition">26E1ARTCS102</button>
+          <button type="button" onclick="quickSearch('26E1ARTCS105')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-mono text-[11px] cursor-pointer transition">26E1ARTCS105</button>
+        </div>
+      </div>
+      <div class="gold-rule w-full"></div>
+    </section>
+
+    <!-- Result Display Container -->
+    <div class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+      <!-- Shown only after searching a Roll Number -->
+      <section id="resultCard" class="hidden animate-fade-in bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-[#0f294a] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#c9962b]">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Official Result Found</p>
+            <h3 id="res-name" class="font-serif-academic text-xl font-bold text-white"></h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openMarksheetModal()" class="px-4 py-2 rounded-lg bg-[#c9962b] hover:bg-[#b58420] text-[#091a31] text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-print"></i> Print / Save PDF
+            </button>
+            <button type="button" onclick="clearResultView()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer transition">
+              New Search
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+            <div>
+              <span class="block text-slate-500 font-medium mb-0.5">Roll Number</span>
+              <span id="res-roll" class="font-mono font-bold text-[#0f294a]"></span>
+            </div>
+            <div>
+              <span class="block text-slate-500 font-medium mb-0.5">Enrollment No</span>
+              <span id="res-enroll" class="font-mono font-semibold text-slate-700"></span>
+            </div>
+            <div>
+              <span class="block text-slate-500 font-medium mb-0.5">Programme</span>
+              <span class="font-semibold text-slate-700">B.Tech. (CSE)</span>
+            </div>
+            <div>
+              <span class="block text-slate-500 font-medium mb-0.5">Final Status</span>
+              <span id="res-status-badge" class="inline-flex px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase"></span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-y border-slate-200">
+                  <th class="px-4 py-2.5">Code</th>
+                  <th class="px-4 py-2.5">Subject</th>
+                  <th class="px-3 py-2.5 text-center">Max</th>
+                  <th class="px-3 py-2.5 text-center">Min</th>
+                  <th class="px-3 py-2.5 text-center">Obtained</th>
+                  <th class="px-3 py-2.5 text-center">Grade</th>
+                  <th class="px-3 py-2.5 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="res-subjects-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center pt-1">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="block text-[11px] text-slate-500 uppercase font-semibold">Total Marks</span>
+              <span id="res-total" class="text-lg font-bold text-[#0f294a] font-mono"></span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="block text-[11px] text-slate-500 uppercase font-semibold">Percentage</span>
+              <span id="res-per" class="text-lg font-bold text-[#0f294a] font-mono"></span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="block text-[11px] text-slate-500 uppercase font-semibold">Overall Grade</span>
+              <span id="res-grade" class="text-lg font-bold text-[#0f294a]"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aggregate Public Stats Only (No other students' records exposed!) -->
+      <section class="grid grid-cols-3 gap-4 text-center">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Results Published</p>
+          <p id="stat-total" class="text-2xl font-bold text-[#0f294a] mt-1">-</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total Passed</p>
+          <p id="stat-passed" class="text-2xl font-bold text-emerald-600 mt-1">-</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Pass Percentage</p>
+          <p id="stat-rate" class="text-2xl font-bold text-[#b58420] mt-1">-</p>
+        </div>
+      </section>
+
+      <!-- Privacy & Criteria Note -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <p class="font-semibold text-[#0f294a]"><i class="fa-solid fa-circle-info text-[#c9962b] mr-1.5"></i>Passing &amp; Grading Criteria</p>
+          <p>A+ (&ge;90%) &bull; A (&ge;75%) &bull; B (&ge;60%) &bull; C (&ge;40%) &bull; <strong>Fail</strong> (&lt;40 in any subject or overall &lt;40%).</p>
+        </div>
+        <p class="text-slate-400 shrink-0"><i class="fa-solid fa-lock mr-1"></i>Individual records are private by Roll No.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-[#091a31] text-slate-400 border-t-2 border-[#c9962b] mt-10">
+    <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="text-center sm:text-left">
+        <p class="text-white font-semibold">Arya College of Engineering, Kukas, Jaipur</p>
+        <p class="mt-0.5 text-slate-400">Online Student Result Portal &bull; Annual Exam 2026</p>
+      </div>
+      <p class="text-slate-500">For corrections, contact the Examination Cell.</p>
+    </div>
+  </footer>
+
+  <!-- Printable Marksheet Modal -->
+  <div id="marksheetModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <div id="marksheetCard" class="bg-white text-slate-900 rounded-lg max-w-3xl w-full p-8 shadow-2xl relative border-8 border-double border-[#0f294a] font-serif my-8">
+      <div class="no-print absolute top-4 right-4 flex items-center gap-2 font-sans">
+        <button type="button" onclick="window.print()" class="px-4 py-2 bg-[#0f294a] hover:bg-[#163b6b] text-white font-semibold text-xs rounded-lg cursor-pointer flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+        <button type="button" onclick="closeMarksheetModal()" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="text-center space-y-1.5 pb-5 border-b-2 border-[#0f294a]">
+        <div class="flex justify-center mb-1">
+          <div class="w-16 h-16 border-2 border-[#c9962b] rounded-full flex items-center justify-center bg-[#0f294a] font-serif-academic font-extrabold text-xl text-[#f4d78a]">
+            ACE
+          </div>
+        </div>
+        <h1 class="font-bold text-2xl tracking-wide text-[#0f294a] uppercase">Arya College of Engineering, Jaipur</h1>
+        <p class="text-[10px] italic text-slate-600 uppercase font-sans">SP-40, RIICO Industrial Area, Kukas, Jaipur &bull; Affiliated to RTU, Kota</p>
+        <h2 class="font-bold text-base underline text-slate-800 tracking-wide uppercase pt-2">Statement of Grades &amp; Marks</h2>
+        <p class="text-xs font-sans font-semibold text-slate-700">Annual Examination - 2026</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 py-5 text-xs font-sans">
+        <div class="space-y-1.5">
+          <p><strong class="text-slate-600">Student Name:</strong> <span id="ms-name" class="uppercase font-bold text-slate-900 ml-1"></span></p>
+          <p><strong class="text-slate-600">Course / Branch:</strong> <span class="font-semibold text-slate-900 ml-1">B.Tech. (Computer Science &amp; Engg.)</span></p>
+          <p><strong class="text-slate-600">Institution:</strong> <span class="font-medium text-slate-900 ml-1">Arya College of Engineering, Jaipur</span></p>
+        </div>
+        <div class="space-y-1.5">
+          <p><strong class="text-slate-600">Roll Number:</strong> <span id="ms-roll" class="font-mono font-bold text-slate-900 ml-1"></span></p>
+          <p><strong class="text-slate-600">Enrollment No:</strong> <span id="ms-enroll" class="font-mono text-slate-900 ml-1"></span></p>
+          <p><strong class="text-slate-600">Date of Issue:</strong> <span id="ms-date" class="text-slate-900 ml-1"></span></p>
+        </div>
+      </div>
+
+      <table class="w-full text-left border-collapse border border-slate-900 font-sans text-xs">
+        <thead>
+          <tr class="bg-slate-100 text-slate-900 font-bold border-b border-slate-900">
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-12">S.No.</th>
+            <th class="border border-slate-900 px-2.5 py-2">Code</th>
+            <th class="border border-slate-900 px-2.5 py-2">Subject Name</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Max</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Min</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-20">Obtained</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Grade</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Status</th>
+          </tr>
+        </thead>
+        <tbody id="ms-table-body"></tbody>
+      </table>
+
+      <div class="grid grid-cols-4 border-2 border-[#0f294a] divide-x divide-[#0f294a] mt-5 font-sans text-xs bg-slate-50">
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Total Marks</span>
+          <span id="ms-total" class="font-bold text-base text-slate-900"></span>
+        </div>
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Percentage</span>
+          <span id="ms-per" class="font-bold text-base text-slate-900"></span>
+        </div>
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Overall Grade</span>
+          <span id="ms-grade" class="font-bold text-base text-slate-900"></span>
+        </div>
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Result</span>
+          <span id="ms-result" class="font-extrabold text-base uppercase"></span>
+        </div>
+      </div>
+
+      <p class="mt-5 pt-3 border-t border-slate-300 text-[10px] text-slate-500 font-sans">
+        <strong class="text-slate-700">GRADING CRITERIA:</strong>
+        A+ (Outstanding, &ge;90%) | A (Excellent, &ge;75%) | B (Good, &ge;60%) | C (Average, &ge;40%) | Fail (&lt;40 in any subject or overall &lt;40%).
+      </p>
+
+      <div class="mt-10 flex justify-between items-end font-sans text-xs">
+        <div class="text-center w-36">
+          <div class="h-10"></div>
+          <p class="border-t border-slate-400 pt-1 text-slate-600">Prepared By</p>
+        </div>
+        <div class="text-center w-48">
+          <div class="h-10 flex items-center justify-center italic text-slate-700 font-serif text-sm">
+            Avinash Puri G.
+          </div>
+          <p class="border-t border-slate-400 pt-1 text-slate-600">Controller of Examinations</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASS_MARKS = 40;
+    const STORAGE_KEY = "arya_students_v2";
+    let apiMode = false;
+    let currentStudent = null;
+
+    const demoFallback = [
+      { roll: "26E1ARTCS101", enroll: "26E/1AR/TCS/501", name: "Avinash Goswami", eng: 92, math: 98, sci: 95, total: 285, per: 95.0, grade: "A+", status: "Pass" },
+      { roll: "26E1ARTCS102", enroll: "26E/1AR/TCS/502", name: "Radha Sharma", eng: 78, math: 85, sci: 88, total: 251, per: 83.67, grade: "A", status: "Pass" },
+      { roll: "26E1ARTCS103", enroll: "26E/1AR/TCS/503", name: "Kabir Singh", eng: 62, math: 74, sci: 68, total: 204, per: 68.0, grade: "B", status: "Pass" },
+      { roll: "26E1ARTCS104", enroll: "26E/1AR/TCS/504", name: "Ishaan Verma", eng: 45, math: 50, sci: 49, total: 144, per: 48.0, grade: "C", status: "Pass" },
+      { roll: "26E1ARTCS105", enroll: "26E/1AR/TCS/505", name: "Aarav Mehra", eng: 30, math: 35, sci: 28, total: 93, per: 31.0, grade: "Fail", status: "Fail" }
+    ];
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (window.location.protocol === "file:") {
+        document.getElementById("adminLink").href = "admin.html";
+      }
+      await detectBackendAndLoadStats();
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMarksheetModal();
+      });
+      document.getElementById("marksheetModal").addEventListener("click", (e) => {
+        if (e.target.id === "marksheetModal") closeMarksheetModal();
+      });
+    });
+
+    async function detectBackendAndLoadStats() {
+      const badge = document.getElementById("modeBadge");
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("/api/stats", { cache: "no-store" });
+          if (res.ok) {
+            const stats = await res.json();
+            apiMode = true;
+            badge.className = "inline-flex items-center gap-1.5 text-emerald-300 font-medium";
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live Portal Connected';
+            setStatsUI(stats.total, stats.passed, stats.pass_rate);
+            return;
+          }
+        } catch (err) {
+          // Offline preview fallback
+        }
+      }
+
+      const list = getLocalStudents();
+      const total = list.length;
+      const passed = list.filter((s) => s.status === "Pass" || s.grade !== "Fail").length;
+      const rate = total ? Math.round((passed / total) * 1000) / 10 : 0;
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Offline Demo Mode';
+      setStatsUI(total, passed, rate);
+    }
+
+    function setStatsUI(total, passed, rate) {
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-passed").textContent = passed;
+      document.getElementById("stat-rate").textContent = `${Number(rate).toFixed(1)}%`;
+    }
+
+    function getLocalStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("arya_students");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+      return demoFallback;
+    }
+
+    function calculateSubjectGrade(marks) {
+      if (marks < PASS_MARKS) return "Fail";
+      if (marks >= 90) return "A+";
+      if (marks >= 75) return "A";
+      if (marks >= 60) return "B";
+      return "C";
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("lookupError");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideError() {
+      document.getElementById("lookupError").classList.add("hidden");
+    }
+
+    function quickSearch(roll) {
+      document.getElementById("rollInput").value = roll;
+      fetchAndDisplayResult(roll);
+    }
+
+    function handleResultLookup(event) {
+      event.preventDefault();
+      const roll = document.getElementById("rollInput").value.trim();
+      fetchAndDisplayResult(roll);
+    }
+
+    async function fetchAndDisplayResult(roll) {
+      hideError();
+      if (!roll) {
+        showError("Please enter your Roll Number.");
+        return;
+      }
+
+      const btn = document.getElementById("btnLookup");
+      btn.disabled = true;
+      try {
+        if (apiMode) {
+          const res = await fetch(`/api/result?roll=${encodeURIComponent(roll)}`, { cache: "no-store" });
+          const data = await res.json();
+          if (!res.ok || !data.student) {
+            clearResultView();
+            showError(data.error || `No result found for Roll Number "${roll.toUpperCase()}".`);
+            return;
+          }
+          displayResult(data.student);
+          return;
+        }
+
+        // Offline demo fallback
+        const match = getLocalStudents().find((s) => String(s.roll || "").toLowerCase() === roll.toLowerCase());
+        if (!match) {
+          clearResultView();
+          showError(`No result found for Roll Number "${roll.toUpperCase()}".`);
+          return;
+        }
+        displayResult(match);
+      } catch (err) {
+        showError("Could not connect to server. Please try again.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function displayResult(student) {
+      currentStudent = student;
+      const isFail = student.status === "Fail" || student.grade === "Fail" ||
+        student.eng < PASS_MARKS || student.math < PASS_MARKS || student.sci < PASS_MARKS;
+
+      document.getElementById("res-name").textContent = student.name;
+      document.getElementById("res-roll").textContent = student.roll;
+      document.getElementById("res-enroll").textContent = student.enroll;
+      document.getElementById("res-total").textContent = `${student.total} / 300`;
+      document.getElementById("res-per").textContent = `${Number(student.per).toFixed(2)}%`;
+      document.getElementById("res-grade").textContent = isFail ? "Fail" : student.grade;
+
+      const statusBadge = document.getElementById("res-status-badge");
+      statusBadge.textContent = isFail ? "FAIL" : "PASS";
+      statusBadge.className = isFail
+        ? "inline-flex px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase bg-rose-100 text-rose-800"
+        : "inline-flex px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase bg-emerald-100 text-emerald-800";
+
+      const subjects = [
+        { code: "ENG-101", name: "English Language & Communication", marks: student.eng },
+        { code: "MTH-102", name: "Engineering Mathematics-I", marks: student.math },
+        { code: "SCI-103", name: "Applied Sciences & Mechanics", marks: student.sci }
+      ];
+
+      document.getElementById("res-subjects-body").innerHTML = subjects.map((sub) => {
+        const passed = sub.marks >= PASS_MARKS;
+        return `
+          <tr>
+            <td class="px-4 py-3 font-mono text-xs text-slate-500">${sub.code}</td>
+            <td class="px-4 py-3 font-medium text-slate-800">${sub.name}</td>
+            <td class="px-3 py-3 text-center text-slate-500">100</td>
+            <td class="px-3 py-3 text-center text-slate-500">${PASS_MARKS}</td>
+            <td class="px-3 py-3 text-center font-mono font-bold ${passed ? "text-slate-900" : "text-rose-600"}">${sub.marks}</td>
+            <td class="px-3 py-3 text-center font-mono font-bold">${calculateSubjectGrade(sub.marks)}</td>
+            <td class="px-3 py-3 text-center font-bold text-xs ${passed ? "text-emerald-600" : "text-rose-600"}">${passed ? "Pass" : "Fail"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const card = document.getElementById("resultCard");
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function clearResultView() {
+      currentStudent = null;
+      document.getElementById("resultCard").classList.add("hidden");
+    }
+
+    function openMarksheetModal() {
+      if (!currentStudent) return;
+      const s = currentStudent;
+      const isFail = s.status === "Fail" || s.grade === "Fail" ||
+        s.eng < PASS_MARKS || s.math < PASS_MARKS || s.sci < PASS_MARKS;
+
+      document.getElementById("ms-name").textContent = s.name;
+      document.getElementById("ms-roll").textContent = s.roll;
+      document.getElementById("ms-enroll").textContent = s.enroll;
+      document.getElementById("ms-date").textContent = new Date()
+        .toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+        .replace(/ /g, "-");
+
+      const subjects = [
+        { code: "ENG-101", name: "English Language & Communication", marks: s.eng },
+        { code: "MTH-102", name: "Engineering Mathematics-I", marks: s.math },
+        { code: "SCI-103", name: "Applied Sciences & Mechanics", marks: s.sci }
+      ];
+
+      document.getElementById("ms-table-body").innerHTML = subjects.map((sub, i) => {
+        const passed = sub.marks >= PASS_MARKS;
+        return `
+          <tr>
+            <td class="border border-slate-900 px-2.5 py-2 text-center">${i + 1}</td>
+            <td class="border border-slate-900 px-2.5 py-2 font-mono">${sub.code}</td>
+            <td class="border border-slate-900 px-2.5 py-2">${sub.name}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center">100</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center">${PASS_MARKS}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center font-bold font-mono">${sub.marks}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center font-bold font-mono">${calculateSubjectGrade(sub.marks)}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center font-bold ${passed ? "text-emerald-700" : "text-red-600"}">${passed ? "Pass" : "Fail"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("ms-total").textContent = `${s.total} / 300`;
+      document.getElementById("ms-per").textContent = `${Number(s.per).toFixed(2)}%`;
+      document.getElementById("ms-grade").textContent = isFail ? "Fail" : s.grade;
+
+      const resEl = document.getElementById("ms-result");
+      resEl.textContent = isFail ? "FAIL" : "PASS";
+      resEl.className = isFail
+        ? "font-extrabold text-base uppercase text-red-600"
+        : "font-extrabold text-base uppercase text-emerald-700";
+
+      document.getElementById("marksheetModal").classList.remove("hidden");
+    }
+
+    function closeMarksheetModal() {
+      document.getElementById("marksheetModal").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

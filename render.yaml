@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: arya-result-portal
+    runtime: python
+    buildCommand: ""
+    startCommand: python server.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        sync: false

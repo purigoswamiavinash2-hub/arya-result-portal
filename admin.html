@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Arya College of Engineering, Jaipur</title>
+
+  <!-- Tailwind CSS v4 Play CDN -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --arya-navy: #0f294a;
+      --arya-gold: #c9962b;
+      --arya-bg: #f1f5f9;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--arya-bg);
+      color: #1e293b;
+    }
+    .font-serif-academic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .login-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(201, 150, 43, 0.18), transparent 40%),
+        linear-gradient(135deg, #091a31 0%, #0f294a 60%, #163b6b 100%);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.2s ease-out forwards;
+    }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      body > *:not(#marksheetModal) { display: none !important; }
+      .no-print { display: none !important; }
+      #marksheetModal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #marksheetCard {
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border-width: 6px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ===================================================== -->
+  <!-- VIEW 1: SERVER REQUIRED NOTICE (if opened via file://) -->
+  <!-- ===================================================== -->
+  <div id="serverRequiredView" class="hidden min-h-screen login-bg flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center shadow-2xl border-t-4 border-[#c9962b]">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 text-2xl mb-4">
+        <i class="fa-solid fa-server"></i>
+      </div>
+      <h1 class="font-serif-academic text-xl font-bold text-[#0f294a] mb-2">Python Server Required</h1>
+      <p class="text-sm text-slate-600 leading-relaxed mb-5">
+        Admin login security ke liye Python server zaroori hai. Terminal mein ye command run karein aur phir <strong>http://127.0.0.1:8000/admin</strong> kholein:
+      </p>
+      <code class="block bg-slate-900 text-emerald-300 text-xs px-4 py-3 rounded-xl font-mono mb-5">
+        python server.py
+      </code>
+      <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f294a] text-white text-xs font-semibold">
+        <i class="fa-solid fa-arrow-left"></i> Back to Student Portal
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- VIEW 2: ADMIN LOGIN SCREEN                            -->
+  <!-- ===================================================== -->
+  <div id="loginView" class="hidden min-h-screen login-bg flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="bg-[#091a31] text-white px-8 py-6 text-center border-b-2 border-[#c9962b]">
+        <div class="w-14 h-14 mx-auto rounded-full bg-[#0f294a] border-2 border-[#c9962b] flex items-center justify-center text-[#f4d78a] font-serif-academic font-extrabold text-lg mb-3">
+          ACE
+        </div>
+        <h1 class="font-serif-academic text-xl font-bold">Admin / Programmer Portal</h1>
+        <p class="text-xs text-slate-300 mt-1">Arya College of Engineering, Jaipur</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="p-8 space-y-4">
+        <div>
+          <label for="loginUsername" class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Username</label>
+          <div class="relative">
+            <i class="fa-solid fa-user text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="admin" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Password</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+        </div>
+
+        <p id="loginError" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+        <button type="submit" id="btnLogin" class="w-full py-3 rounded-xl bg-[#0f294a] hover:bg-[#163b6b] text-white font-bold text-sm cursor-pointer transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Sign In to Admin Panel</span>
+        </button>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <a href="/" class="hover:text-[#0f294a] font-medium flex items-center gap-1">
+            <i class="fa-solid fa-arrow-left text-[10px]"></i> Student Portal
+          </a>
+          <span class="font-mono text-[11px] text-slate-400">Protected by Python Auth</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- VIEW 3: AUTHENTICATED ADMIN DASHBOARD                 -->
+  <!-- ===================================================== -->
+  <div id="adminApp" class="hidden flex-1 flex flex-col">
+    <!-- Top Bar -->
+    <header class="no-print bg-[#0f294a] text-white border-b-2 border-[#c9962b] sticky top-0 z-30 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#091a31] border-2 border-[#c9962b] flex items-center justify-center text-[#f4d78a] font-serif-academic font-extrabold text-sm">
+            ACE
+          </div>
+          <div>
+            <h1 class="font-serif-academic font-bold text-base sm:text-lg leading-tight">Admin / Programmer Console</h1>
+            <p class="text-[11px] text-amber-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Signed in as <strong id="adminUserLabel">admin</strong> &bull; Live Sync (students.json)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <a href="/" target="_blank" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Student Portal
+          </a>
+          <button type="button" onclick="openPasswordModal()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-key text-[10px]"></i> Password
+          </button>
+          <button type="button" onclick="handleLogout()" class="px-3 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-right-from-bracket text-[10px]"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="no-print flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-6">
+      <!-- KPI Row -->
+      <section class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Total</p>
+          <p id="stat-total" class="text-2xl font-bold text-[#0f294a] mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Passed</p>
+          <p id="stat-passed" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Failed</p>
+          <p id="stat-failed" class="text-2xl font-bold text-rose-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Class Avg</p>
+          <p id="stat-avg" class="text-2xl font-bold text-blue-700 mt-1">0.0%</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs col-span-2 sm:col-span-1 min-w-0">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Topper</p>
+          <p id="stat-topper" class="text-sm font-bold text-[#b58420] mt-2 truncate">N/A</p>
+        </div>
+      </section>
+
+      <!-- Action Toolbar -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="openFormModal('add')" class="px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#163b6b] text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-plus"></i> Add Student
+        </button>
+        <button type="button" onclick="exportToJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-file-code text-[#0f294a]"></i> Export JSON
+        </button>
+        <a href="/api/admin/export-txt" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-file-export text-[#0f294a]"></i> Export TXT
+        </a>
+        <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-file-import text-[#0f294a]"></i> Import .json / .txt
+          <input type="file" id="fileImport" class="hidden" accept=".json,.txt" onchange="importFromFile(event)">
+        </label>
+        <div class="flex-1"></div>
+        <button type="button" onclick="loadDemoData()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold cursor-pointer transition">
+          Load Demo
+        </button>
+        <button type="button" onclick="clearAllData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition">
+          Clear All
+        </button>
+      </section>
+
+      <!-- Records Table -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="font-serif-academic font-bold text-lg text-[#0f294a]">Student Result Database</h2>
+          <div class="flex items-center gap-2">
+            <input type="text" id="adminSearch" oninput="renderTable()" placeholder="Search roll or name..." class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f294a]/20 w-48">
+            <select id="sortBy" onchange="renderTable()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 focus:outline-none">
+              <option value="roll">Sort: Roll No</option>
+              <option value="percentage-desc">Sort: Highest %</option>
+              <option value="percentage-asc">Sort: Lowest %</option>
+              <option value="name">Sort: Name (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <th class="px-4 py-3">Roll No</th>
+                <th class="px-4 py-3">Student Name</th>
+                <th class="px-3 py-3 text-center">Eng</th>
+                <th class="px-3 py-3 text-center">Math</th>
+                <th class="px-3 py-3 text-center">Sci</th>
+                <th class="px-3 py-3 text-center">Total</th>
+                <th class="px-3 py-3 text-center">%</th>
+                <th class="px-3 py-3 text-center">Grade</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="adminEmpty" class="hidden py-12 px-4 text-center text-slate-500 text-sm">
+          No records found. Click <strong>Add Student</strong> or <strong>Load Demo</strong>.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#0f294a] text-white text-sm shadow-xl border border-amber-400/30 flex items-center gap-2">
+    <i id="toastIcon" class="fa-solid fa-circle-info text-amber-300"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Add/Edit Student Modal -->
+  <div id="formModal" class="no-print hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 animate-fade-in">
+      <div class="bg-[#0f294a] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#c9962b]">
+        <h3 id="modalTitle" class="font-serif-academic font-bold text-lg">Add Student Record</h3>
+        <button type="button" onclick="closeFormModal()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="studentForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editIndex" value="">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentRoll" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Roll Number</label>
+            <input type="text" id="studentRoll" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+          <div>
+            <label for="studentEnroll" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Enrollment No</label>
+            <input type="text" id="studentEnroll" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+        </div>
+        <div>
+          <label for="studentName" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Student Name</label>
+          <input type="text" id="studentName" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="engMarks" class="block text-xs font-semibold text-slate-600 uppercase mb-1">English</label>
+            <input type="number" id="engMarks" required min="0" max="100" step="1" oninput="updateLivePreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-mono focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+          <div>
+            <label for="mathMarks" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Math</label>
+            <input type="number" id="mathMarks" required min="0" max="100" step="1" oninput="updateLivePreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-mono focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+          <div>
+            <label for="sciMarks" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Science</label>
+            <input type="number" id="sciMarks" required min="0" max="100" step="1" oninput="updateLivePreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-mono focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+          </div>
+        </div>
+        <p id="previewWarning" class="hidden text-xs font-medium text-rose-600"></p>
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div>
+            <span class="block text-[10px] uppercase font-bold text-slate-500">Total</span>
+            <span id="previewTotal" class="font-mono font-bold text-[#0f294a]">0</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase font-bold text-slate-500">Percentage</span>
+            <span id="previewPer" class="font-mono font-bold text-[#0f294a]">0.00%</span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase font-bold text-slate-500">Grade</span>
+            <span id="previewGrade" class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-slate-200 text-slate-600">N/A</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button type="submit" id="btnSubmit" class="px-5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#163b6b] text-white text-sm font-semibold cursor-pointer">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="passwordModal" class="no-print hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200 animate-fade-in">
+      <div class="bg-[#0f294a] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#c9962b]">
+        <h3 class="font-serif-academic font-bold text-lg">Change Admin Password</h3>
+        <button type="button" onclick="closePasswordModal()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="handleChangePassword(event)" class="p-6 space-y-4">
+        <div>
+          <label for="currentPw" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Current Password</label>
+          <input type="password" id="currentPw" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+        </div>
+        <div>
+          <label for="newPw" class="block text-xs font-semibold text-slate-600 uppercase mb-1">New Password (min 6 chars)</label>
+          <input type="password" id="newPw" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f294a]/25">
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#163b6b] text-white text-sm font-semibold cursor-pointer">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Marksheet Modal -->
+  <div id="marksheetModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <div id="marksheetCard" class="bg-white text-slate-900 rounded-lg max-w-3xl w-full p-8 shadow-2xl relative border-8 border-double border-[#0f294a] font-serif my-8">
+      <div class="no-print absolute top-4 right-4 flex items-center gap-2 font-sans">
+        <button type="button" onclick="window.print()" class="px-4 py-2 bg-[#0f294a] hover:bg-[#163b6b] text-white font-semibold text-xs rounded-lg cursor-pointer flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+        <button type="button" onclick="closeMarksheetModal()" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="text-center space-y-1.5 pb-5 border-b-2 border-[#0f294a]">
+        <div class="flex justify-center mb-1">
+          <div class="w-16 h-16 border-2 border-[#c9962b] rounded-full flex items-center justify-center bg-[#0f294a] font-serif-academic font-extrabold text-xl text-[#f4d78a]">ACE</div>
+        </div>
+        <h1 class="font-bold text-2xl tracking-wide text-[#0f294a] uppercase">Arya College of Engineering, Jaipur</h1>
+        <p class="text-[10px] italic text-slate-600 uppercase font-sans">SP-40, RIICO Industrial Area, Kukas, Jaipur &bull; Affiliated to RTU, Kota</p>
+        <h2 class="font-bold text-base underline text-slate-800 tracking-wide uppercase pt-2">Statement of Grades &amp; Marks</h2>
+        <p class="text-xs font-sans font-semibold text-slate-700">Annual Examination - 2026</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 py-5 text-xs font-sans">
+        <div class="space-y-1.5">
+          <p><strong class="text-slate-600">Student Name:</strong> <span id="ms-name" class="uppercase font-bold text-slate-900 ml-1"></span></p>
+          <p><strong class="text-slate-600">Course / Branch:</strong> <span class="font-semibold text-slate-900 ml-1">B.Tech. (Computer Science &amp; Engg.)</span></p>
+          <p><strong class="text-slate-600">Institution:</strong> <span class="font-medium text-slate-900 ml-1">Arya College of Engineering, Jaipur</span></p>
+        </div>
+        <div class="space-y-1.5">
+          <p><strong class="text-slate-600">Roll Number:</strong> <span id="ms-roll" class="font-mono font-bold text-slate-900 ml-1"></span></p>
+          <p><strong class="text-slate-600">Enrollment No:</strong> <span id="ms-enroll" class="font-mono text-slate-900 ml-1"></span></p>
+          <p><strong class="text-slate-600">Date of Issue:</strong> <span id="ms-date" class="text-slate-900 ml-1"></span></p>
+        </div>
+      </div>
+
+      <table class="w-full text-left border-collapse border border-slate-900 font-sans text-xs">
+        <thead>
+          <tr class="bg-slate-100 text-slate-900 font-bold border-b border-slate-900">
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-12">S.No.</th>
+            <th class="border border-slate-900 px-2.5 py-2">Code</th>
+            <th class="border border-slate-900 px-2.5 py-2">Subject Name</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Max</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Min</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-20">Obtained</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Grade</th>
+            <th class="border border-slate-900 px-2.5 py-2 text-center w-16">Status</th>
+          </tr>
+        </thead>
+        <tbody id="ms-table-body"></tbody>
+      </table>
+
+      <div class="grid grid-cols-4 border-2 border-[#0f294a] divide-x divide-[#0f294a] mt-5 font-sans text-xs bg-slate-50">
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Total Marks</span>
+          <span id="ms-total" class="font-bold text-base text-slate-900"></span>
+        </div>
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Percentage</span>
+          <span id="ms-per" class="font-bold text-base text-slate-900"></span>
+        </div>
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Overall Grade</span>
+          <span id="ms-grade" class="font-bold text-base text-slate-900"></span>
+        </div>
+        <div class="p-3 text-center">
+          <span class="block text-slate-600 font-semibold uppercase mb-1">Result</span>
+          <span id="ms-result" class="font-extrabold text-base uppercase"></span>
+        </div>
+      </div>
+
+      <p class="mt-5 pt-3 border-t border-slate-300 text-[10px] text-slate-500 font-sans">
+        <strong class="text-slate-700">GRADING CRITERIA:</strong>
+        A+ (Outstanding, &ge;90%) | A (Excellent, &ge;75%) | B (Good, &ge;60%) | C (Average, &ge;40%) | Fail (&lt;40 in any subject or overall &lt;40%).
+      </p>
+
+      <div class="mt-10 flex justify-between items-end font-sans text-xs">
+        <div class="text-center w-36">
+          <div class="h-10"></div>
+          <p class="border-t border-slate-400 pt-1 text-slate-600">Prepared By</p>
+        </div>
+        <div class="text-center w-48">
+          <div class="h-10 flex items-center justify-center italic text-slate-700 font-serif text-sm">Avinash Puri G.</div>
+          <p class="border-t border-slate-400 pt-1 text-slate-600">Controller of Examinations</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASS_MARKS = 40;
+    const ROLL_PREFIX = "26E1ARTCS";
+    const ENROLL_PREFIX = "26E/1AR/TCS/";
+    let students = [];
+    let toastTimer = null;
+
+    const demoRaw = [
+      { roll: "26E1ARTCS101", enroll: "26E/1AR/TCS/501", name: "Avinash Goswami", eng: 92, math: 98, sci: 95 },
+      { roll: "26E1ARTCS102", enroll: "26E/1AR/TCS/502", name: "Radha Sharma", eng: 78, math: 85, sci: 88 },
+      { roll: "26E1ARTCS103", enroll: "26E/1AR/TCS/503", name: "Kabir Singh", eng: 62, math: 74, sci: 68 },
+      { roll: "26E1ARTCS104", enroll: "26E/1AR/TCS/504", name: "Ishaan Verma", eng: 45, math: 50, sci: 49 },
+      { roll: "26E1ARTCS105", enroll: "26E/1AR/TCS/505", name: "Aarav Mehra", eng: 30, math: 35, sci: 28 }
+    ];
+
+    // -------------------------------------------------------------
+    // INIT & AUTH FLOW
+    // -------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (!window.location.protocol.startsWith("http")) {
+        document.getElementById("serverRequiredView").classList.remove("hidden");
+        return;
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeFormModal();
+          closePasswordModal();
+          closeMarksheetModal();
+        }
+      });
+      ["formModal", "passwordModal", "marksheetModal"].forEach((id) => {
+        document.getElementById(id).addEventListener("click", (e) => {
+          if (e.target.id === id) {
+            if (id === "formModal") closeFormModal();
+            if (id === "passwordModal") closePasswordModal();
+            if (id === "marksheetModal") closeMarksheetModal();
+          }
+        });
+      });
+
+      await checkSession();
+    });
+
+    function showOnlyView(viewId) {
+      ["serverRequiredView", "loginView", "adminApp"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    async function checkSession() {
+      try {
+        const res = await fetch("/api/admin/me", { cache: "no-store" });
+        const data = await res.json();
+        if (data.authenticated) {
+          document.getElementById("adminUserLabel").textContent = data.username;
+          showOnlyView("adminApp");
+          await loadAdminStudents();
+        } else {
+          showOnlyView("loginView");
+          document.getElementById("loginUsername").focus();
+        }
+      } catch (err) {
+        showOnlyView("serverRequiredView");
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const btn = document.getElementById("btnLogin");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.error || "Login failed.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("adminUserLabel").textContent = data.username;
+        showOnlyView("adminApp");
+        await loadAdminStudents();
+        showToast("Welcome back, " + data.username + "!", "success");
+      } catch (err) {
+        errBox.textContent = "Server unreachable. Make sure python server.py is running.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await fetch("/api/admin/logout", { method: "POST" });
+      } catch (err) {
+        // Ignore network errors on logout
+      }
+      students = [];
+      showOnlyView("loginView");
+      document.getElementById("loginUsername").focus();
+    }
+
+    function openPasswordModal() {
+      document.getElementById("currentPw").value = "";
+      document.getElementById("newPw").value = "";
+      document.getElementById("passwordModal").classList.remove("hidden");
+    }
+
+    function closePasswordModal() {
+      document.getElementById("passwordModal").classList.add("hidden");
+    }
+
+    async function handleChangePassword(event) {
+      event.preventDefault();
+      const current_password = document.getElementById("currentPw").value;
+      const new_password = document.getElementById("newPw").value;
+
+      const res = await fetch("/api/admin/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ current_password, new_password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Could not update password.", "error");
+        return;
+      }
+      closePasswordModal();
+      showToast("Password updated successfully!", "success");
+    }
+
+    // -------------------------------------------------------------
+    // ADMIN DATA SYNC
+    // -------------------------------------------------------------
+    async function loadAdminStudents() {
+      const res = await fetch("/api/admin/students", { cache: "no-store" });
+      if (res.status === 401) {
+        showOnlyView("loginView");
+        return;
+      }
+      const data = await res.json();
+      students = normalizeList(Array.isArray(data.students) ? data.students : []);
+      renderAll();
+    }
+
+    async function persistStudents() {
+      const res = await fetch("/api/admin/students", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ students })
+      });
+      if (res.status === 401) {
+        showToast("Session expired. Please sign in again.", "error");
+        showOnlyView("loginView");
+        return false;
+      }
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        showToast(data.error || "Failed to save to server.", "error");
+        return false;
+      }
+      return true;
+    }
+
+    // -------------------------------------------------------------
+    // BUSINESS LOGIC (Unified with Python)
+    // -------------------------------------------------------------
+    function calculateGrade(per, eng, math, sci) {
+      if (eng < PASS_MARKS || math < PASS_MARKS || sci < PASS_MARKS || per < PASS_MARKS) {
+        return "Fail";
+      }
+      if (per >= 90) return "A+";
+      if (per >= 75) return "A";
+      if (per >= 60) return "B";
+      return "C";
+    }
+
+    function calculateSubjectGrade(marks) {
+      return calculateGrade(marks, marks, marks, marks);
+    }
+
+    function round2(v) {
+      return Math.round(v * 100) / 100;
+    }
+
+    function generateNextIds(list) {
+      let maxRoll = 100;
+      let maxEnroll = 500;
+      list.forEach((s) => {
+        const r = String(s.roll || "");
+        const e = String(s.enroll || "");
+        if (r.startsWith(ROLL_PREFIX) && /^\d+$/.test(r.slice(ROLL_PREFIX.length))) {
+          maxRoll = Math.max(maxRoll, parseInt(r.slice(ROLL_PREFIX.length), 10));
+        }
+        if (e.startsWith(ENROLL_PREFIX) && /^\d+$/.test(e.slice(ENROLL_PREFIX.length))) {
+          maxEnroll = Math.max(maxEnroll, parseInt(e.slice(ENROLL_PREFIX.length), 10));
+        }
+      });
+      return {
+        roll: `${ROLL_PREFIX}${String(maxRoll + 1).padStart(3, "0")}`,
+        enroll: `${ENROLL_PREFIX}${maxEnroll + 1}`
+      };
+    }
+
+    function buildStudentRecord(raw, fallbackIds) {
+      const name = String(raw.name || "").trim();
+      const eng = Math.round(Number(raw.eng));
+      const math = Math.round(Number(raw.math));
+      const sci = Math.round(Number(raw.sci));
+      const total = eng + math + sci;
+      const per = round2(total / 3);
+      const grade = calculateGrade(per, eng, math, sci);
+      const status = grade === "Fail" ? "Fail" : "Pass";
+      return {
+        roll: String(raw.roll || "").trim() || fallbackIds.roll,
+        enroll: String(raw.enroll || "").trim() || fallbackIds.enroll,
+        name, eng, math, sci, total, per, grade, status
+      };
+    }
+
+    function normalizeList(rawList) {
+      const result = [];
+      const used = new Set();
+      rawList.forEach((item) => {
+        if (!item || typeof item !== "object") return;
+        const name = String(item.name || "").trim();
+        const eng = Number(item.eng);
+        const math = Number(item.math);
+        const sci = Number(item.sci);
+        if (
+          !name ||
+          !Number.isFinite(eng) || eng < 0 || eng > 100 ||
+          !Number.isFinite(math) || math < 0 || math > 100 ||
+          !Number.isFinite(sci) || sci < 0 || sci > 100
+        ) return;
+        const ids = generateNextIds(result);
+        const rec = buildStudentRecord(item, ids);
+        if (used.has(rec.roll.toLowerCase())) {
+          rec.roll = ids.roll;
+          rec.enroll = ids.enroll;
+        }
+        used.add(rec.roll.toLowerCase());
+        result.push(rec);
+      });
+      return result;
+    }
+
+    function gradeBadgeClass(grade) {
+      switch (grade) {
+        case "A+": return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+        case "A":  return "bg-teal-50 text-teal-700 border border-teal-200";
+        case "B":  return "bg-blue-50 text-blue-700 border border-blue-200";
+        case "C":  return "bg-amber-50 text-amber-800 border border-amber-200";
+        case "Fail": return "bg-rose-50 text-rose-700 border border-rose-200";
+        default:   return "bg-slate-100 text-slate-600 border border-slate-200";
+      }
+    }
+
+    // -------------------------------------------------------------
+    // RENDER & CRUD
+    // -------------------------------------------------------------
+    function renderAll() {
+      const total = students.length;
+      const passed = students.filter((s) => s.status === "Pass").length;
+      const failed = total - passed;
+      const avg = total ? students.reduce((acc, s) => acc + s.per, 0) / total : 0;
+      const topper = total ? students.reduce((best, s) => (s.per > best.per ? s : best), students[0]) : null;
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-passed").textContent = passed;
+      document.getElementById("stat-failed").textContent = failed;
+      document.getElementById("stat-avg").textContent = avg.toFixed(1) + "%";
+      document.getElementById("stat-topper").textContent = topper ? `${topper.name} (${topper.per.toFixed(1)}%)` : "N/A";
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById("adminSearch").value.trim().toLowerCase();
+      const sortVal = document.getElementById("sortBy").value;
+      const tbody = document.getElementById("adminTableBody");
+      const empty = document.getElementById("adminEmpty");
+
+      const list = students.filter((s) =>
+        s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q)
+      );
+      list.sort((a, b) => {
+        if (sortVal === "name") return a.name.localeCompare(b.name);
+        if (sortVal === "percentage-desc") return b.per - a.per;
+        if (sortVal === "percentage-asc") return a.per - b.per;
+        return a.roll.localeCompare(b.roll);
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      tbody.innerHTML = list.map((s) => {
+        const idx = students.indexOf(s);
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 font-mono text-xs font-semibold text-[#0f294a]">${escapeHTML(s.roll)}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800">${escapeHTML(s.name)}</td>
+            <td class="px-3 py-3 text-center font-mono ${s.eng < PASS_MARKS ? "text-rose-600 font-bold" : "text-slate-600"}">${s.eng}</td>
+            <td class="px-3 py-3 text-center font-mono ${s.math < PASS_MARKS ? "text-rose-600 font-bold" : "text-slate-600"}">${s.math}</td>
+            <td class="px-3 py-3 text-center font-mono ${s.sci < PASS_MARKS ? "text-rose-600 font-bold" : "text-slate-600"}">${s.sci}</td>
+            <td class="px-3 py-3 text-center font-mono font-semibold text-[#0f294a]">${s.total}</td>
+            <td class="px-3 py-3 text-center font-mono">${s.per.toFixed(2)}%</td>
+            <td class="px-3 py-3 text-center">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(s.grade)}">${s.grade}</span>
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+              <button type="button" onclick="openMarksheetModal('${escapeAttr(s.roll)}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs cursor-pointer" title="Print Marksheet">
+                <i class="fa-solid fa-print"></i>
+              </button>
+              <button type="button" onclick="editStudent(${idx})" class="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs cursor-pointer" title="Edit">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" onclick="deleteStudent(${idx})" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs cursor-pointer" title="Delete">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openFormModal(mode) {
+      document.getElementById("studentForm").reset();
+      document.getElementById("editIndex").value = "";
+      document.getElementById("modalTitle").textContent = "Add Student Record";
+      document.getElementById("btnSubmit").textContent = "Add Student";
+      if (mode === "add") {
+        const ids = generateNextIds(students);
+        document.getElementById("studentRoll").value = ids.roll;
+        document.getElementById("studentEnroll").value = ids.enroll;
+      }
+      updateLivePreview();
+      document.getElementById("formModal").classList.remove("hidden");
+      document.getElementById("studentName").focus();
+    }
+
+    function editStudent(index) {
+      const s = students[index];
+      if (!s) return;
+      openFormModal("edit");
+      document.getElementById("modalTitle").textContent = "Edit Student Record";
+      document.getElementById("btnSubmit").textContent = "Save Changes";
+      document.getElementById("editIndex").value = String(index);
+      document.getElementById("studentRoll").value = s.roll;
+      document.getElementById("studentEnroll").value = s.enroll;
+      document.getElementById("studentName").value = s.name;
+      document.getElementById("engMarks").value = s.eng;
+      document.getElementById("mathMarks").value = s.math;
+      document.getElementById("sciMarks").value = s.sci;
+      updateLivePreview();
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.add("hidden");
+    }
+
+    function updateLivePreview() {
+      const engRaw = document.getElementById("engMarks").value;
+      const mathRaw = document.getElementById("mathMarks").value;
+      const sciRaw = document.getElementById("sciMarks").value;
+      const warn = document.getElementById("previewWarning");
+
+      const eng = engRaw === "" ? 0 : Number(engRaw);
+      const math = mathRaw === "" ? 0 : Number(mathRaw);
+      const sci = sciRaw === "" ? 0 : Number(sciRaw);
+
+      if ([eng, math, sci].some((m) => !Number.isFinite(m) || m < 0 || m > 100)) {
+        warn.textContent = "Marks must be between 0 and 100.";
+        warn.classList.remove("hidden");
+        document.getElementById("previewTotal").textContent = "-";
+        document.getElementById("previewPer").textContent = "-";
+        const gEl = document.getElementById("previewGrade");
+        gEl.textContent = "Invalid";
+        gEl.className = "inline-block px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-700";
+        return;
+      }
+
+      warn.classList.add("hidden");
+      const total = Math.round(eng) + Math.round(math) + Math.round(sci);
+      const per = round2(total / 3);
+      const grade = calculateGrade(per, Math.round(eng), Math.round(math), Math.round(sci));
+      document.getElementById("previewTotal").textContent = total;
+      document.getElementById("previewPer").textContent = per.toFixed(2) + "%";
+      const gEl = document.getElementById("previewGrade");
+      gEl.textContent = grade;
+      gEl.className = `inline-block px-2 py-0.5 rounded text-xs font-bold ${gradeBadgeClass(grade)}`;
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      const roll = document.getElementById("studentRoll").value.trim();
+      const enroll = document.getElementById("studentEnroll").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+      const eng = Math.round(Number(document.getElementById("engMarks").value));
+      const math = Math.round(Number(document.getElementById("mathMarks").value));
+      const sci = Math.round(Number(document.getElementById("sciMarks").value));
+      const editIdxStr = document.getElementById("editIndex").value;
+      const editIdx = editIdxStr === "" ? -1 : parseInt(editIdxStr, 10);
+
+      if (!roll || !enroll || !name) {
+        showToast("Roll No, Enrollment No, and Name are required.", "error");
+        return;
+      }
+      if ([eng, math, sci].some((m) => !Number.isFinite(m) || m < 0 || m > 100)) {
+        showToast("Marks must be between 0 and 100.", "error");
+        return;
+      }
+      if (students.some((s, i) => i !== editIdx && s.roll.toLowerCase() === roll.toLowerCase())) {
+        showToast(`Roll number "${roll}" already exists.`, "error");
+        return;
+      }
+
+      const record = buildStudentRecord({ roll, enroll, name, eng, math, sci }, { roll, enroll });
+      const prev = [...students];
+      if (editIdx !== -1) students[editIdx] = record;
+      else students.push(record);
+
+      const saved = await persistStudents();
+      if (!saved) {
+        students = prev;
+        return;
+      }
+      closeFormModal();
+      renderAll();
+      showToast(editIdx !== -1 ? `Updated ${record.name}.` : `Added ${record.name}.`, "success");
+    }
+
+    async function deleteStudent(index) {
+      const target = students[index];
+      if (!target || !confirm(`Delete ${target.name} (${target.roll})?`)) return;
+      const prev = [...students];
+      students.splice(index, 1);
+      if (!(await persistStudents())) {
+        students = prev;
+        return;
+      }
+      renderAll();
+      showToast(`Deleted ${target.name}.`, "info");
+    }
+
+    async function loadDemoData() {
+      if (!confirm("Reload default demo records? This replaces the current database.")) return;
+      const prev = [...students];
+      students = normalizeList(demoRaw);
+      if (!(await persistStudents())) {
+        students = prev;
+        return;
+      }
+      renderAll();
+      showToast("Demo records loaded.", "success");
+    }
+
+    async function clearAllData() {
+      if (!confirm("Delete ALL student records from students.json?")) return;
+      const prev = [...students];
+      students = [];
+      if (!(await persistStudents())) {
+        students = prev;
+        return;
+      }
+      renderAll();
+      showToast("All records cleared.", "info");
+    }
+
+    // -------------------------------------------------------------
+    // IMPORT / EXPORT
+    // -------------------------------------------------------------
+    function exportToJSON() {
+      if (students.length === 0) {
+        showToast("No records to export.", "error");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(students, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "students.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Exported students.json", "success");
+    }
+
+    function convertPythonDictToJSON(input) {
+      let out = "";
+      let i = 0;
+      const n = input.length;
+      while (i < n) {
+        const ch = input[i];
+        if (ch === "'" || ch === '"') {
+          const quote = ch;
+          out += '"';
+          i++;
+          while (i < n) {
+            const c = input[i];
+            if (c === "\\") {
+              const next = input[i + 1];
+              if (next === undefined) { out += "\\\\"; i++; }
+              else if (next === "'") { out += "'"; i += 2; }
+              else if (next === '"') { out += '\\"'; i += 2; }
+              else { out += "\\" + next; i += 2; }
+            } else if (c === quote) { out += '"'; i++; break; }
+            else if (c === '"') { out += '\\"'; i++; }
+            else { out += c; i++; }
+          }
+          continue;
+        }
+        if (/[A-Za-z_]/.test(ch)) {
+          let word = "";
+          while (i < n && /[A-Za-z0-9_]/.test(input[i])) word += input[i++];
+          if (word === "True") out += "true";
+          else if (word === "False") out += "false";
+          else if (word === "None") out += "null";
+          else out += word;
+          continue;
+        }
+        out += ch;
+        i++;
+      }
+      return out;
+    }
+
+    function parseImportedContent(text, filename) {
+      const trimmed = text.trim();
+      if (!trimmed) return { records: [], errors: 0 };
+      if (filename.toLowerCase().endsWith(".json") || trimmed.startsWith("[")) {
+        const parsed = JSON.parse(trimmed);
+        if (!Array.isArray(parsed)) throw new Error("JSON root must be an array.");
+        return { records: parsed, errors: 0 };
+      }
+      const records = [];
+      let errors = 0;
+      trimmed.split(/\r?\n/).forEach((line) => {
+        const row = line.trim();
+        if (!row) return;
+        try {
+          const obj = JSON.parse(convertPythonDictToJSON(row));
+          if (obj && typeof obj === "object" && !Array.isArray(obj)) records.push(obj);
+          else errors++;
+        } catch (err) {
+          errors++;
+        }
+      });
+      return { records, errors };
+    }
+
+    function importFromFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const { records, errors } = parseImportedContent(String(e.target.result || ""), file.name);
+          const valid = normalizeList(records);
+          if (valid.length === 0) {
+            showToast("No valid records found in file.", "error");
+            return;
+          }
+          const skippedMsg = errors > 0 ? ` (${errors} invalid lines skipped)` : "";
+          if (!confirm(`Found ${valid.length} valid records${skippedMsg}. Merge into database?`)) return;
+
+          const prev = [...students];
+          valid.forEach((imp) => {
+            const existingIdx = students.findIndex((s) =>
+              (imp.roll && s.roll.toLowerCase() === imp.roll.toLowerCase()) ||
+              s.name.toLowerCase() === imp.name.toLowerCase()
+            );
+            if (existingIdx !== -1) {
+              imp.roll = students[existingIdx].roll;
+              imp.enroll = students[existingIdx].enroll;
+              students[existingIdx] = imp;
+            } else {
+              const ids = generateNextIds(students);
+              if (students.some((s) => s.roll.toLowerCase() === imp.roll.toLowerCase())) {
+                imp.roll = ids.roll;
+                imp.enroll = ids.enroll;
+              }
+              students.push(imp);
+            }
+          });
+          if (!(await persistStudents())) {
+            students = prev;
+            return;
+          }
+          renderAll();
+          showToast(`Imported ${valid.length} records.`, "success");
+        } catch (err) {
+          showToast("Import failed: " + err.message, "error");
+        } finally {
+          document.getElementById("fileImport").value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // -------------------------------------------------------------
+    // MARKSHEET PRINT MODAL
+    // -------------------------------------------------------------
+    function openMarksheetModal(roll) {
+      const s = students.find((st) => st.roll === roll);
+      if (!s) return;
+
+      document.getElementById("ms-name").textContent = s.name;
+      document.getElementById("ms-roll").textContent = s.roll;
+      document.getElementById("ms-enroll").textContent = s.enroll;
+      document.getElementById("ms-date").textContent = new Date()
+        .toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+        .replace(/ /g, "-");
+
+      const subjects = [
+        { code: "ENG-101", name: "English Language & Communication", marks: s.eng },
+        { code: "MTH-102", name: "Engineering Mathematics-I", marks: s.math },
+        { code: "SCI-103", name: "Applied Sciences & Mechanics", marks: s.sci }
+      ];
+
+      document.getElementById("ms-table-body").innerHTML = subjects.map((sub, i) => {
+        const passed = sub.marks >= PASS_MARKS;
+        return `
+          <tr>
+            <td class="border border-slate-900 px-2.5 py-2 text-center">${i + 1}</td>
+            <td class="border border-slate-900 px-2.5 py-2 font-mono">${sub.code}</td>
+            <td class="border border-slate-900 px-2.5 py-2">${sub.name}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center">100</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center">${PASS_MARKS}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center font-bold font-mono">${sub.marks}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center font-bold font-mono">${calculateSubjectGrade(sub.marks)}</td>
+            <td class="border border-slate-900 px-2.5 py-2 text-center font-bold ${passed ? "text-emerald-700" : "text-red-600"}">${passed ? "Pass" : "Fail"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("ms-total").textContent = `${s.total} / 300`;
+      document.getElementById("ms-per").textContent = `${s.per.toFixed(2)}%`;
+      document.getElementById("ms-grade").textContent = s.grade;
+
+      const resEl = document.getElementById("ms-result");
+      resEl.textContent = s.status.toUpperCase();
+      resEl.className = s.status === "Fail"
+        ? "font-extrabold text-base uppercase text-red-600"
+        : "font-extrabold text-base uppercase text-emerald-700";
+
+      document.getElementById("marksheetModal").classList.remove("hidden");
+    }
+
+    function closeMarksheetModal() {
+      document.getElementById("marksheetModal").classList.add("hidden");
+    }
+
+    // -------------------------------------------------------------
+    // HELPERS
+    // -------------------------------------------------------------
+    function showToast(message, type = "info") {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      document.getElementById("toastText").textContent = message;
+      icon.className = type === "success"
+        ? "fa-solid fa-circle-check text-emerald-400"
+        : type === "error"
+          ? "fa-solid fa-triangle-exclamation text-rose-400"
+          : "fa-solid fa-circle-info text-amber-300";
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>'"]/g, (tag) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+      }[tag] || tag));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>

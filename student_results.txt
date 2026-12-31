@@ -1,0 +1,5 @@
+{'roll': '26E1ARTCS101', 'enroll': '26E/1AR/TCS/501', 'name': 'Avinash Goswami', 'eng': 92, 'math': 98, 'sci': 95, 'total': 285, 'per': 95.0, 'grade': 'A+', 'status': 'Pass'}
+{'roll': '26E1ARTCS102', 'enroll': '26E/1AR/TCS/502', 'name': 'Radha Sharma', 'eng': 78, 'math': 85, 'sci': 88, 'total': 251, 'per': 83.67, 'grade': 'A', 'status': 'Pass'}
+{'roll': '26E1ARTCS103', 'enroll': '26E/1AR/TCS/503', 'name': 'Kabir Singh', 'eng': 62, 'math': 74, 'sci': 68, 'total': 204, 'per': 68.0, 'grade': 'B', 'status': 'Pass'}
+{'roll': '26E1ARTCS104', 'enroll': '26E/1AR/TCS/504', 'name': 'Ishaan Verma', 'eng': 45, 'math': 50, 'sci': 49, 'total': 144, 'per': 48.0, 'grade': 'C', 'status': 'Pass'}
+{'roll': '26E1ARTCS105', 'enroll': '26E/1AR/TCS/505', 'name': 'Aarav Mehra', 'eng': 30, 'math': 35, 'sci': 28, 'total': 93, 'per': 31.0, 'grade': 'Fail', 'status': 'Fail'}
