@@ -1,7 +1,10 @@
 # Arya College Examination Result Portal
 
+**Live Site:** [https://arya-result-portal.vercel.app](https://arya-result-portal.vercel.app)
+
 A clean, secure **Dual-Portal Student Result Management System** built with **Python** (standard library only, zero `pip` installs) and modern **HTML / Tailwind CSS / JavaScript**.
 
+[![Live Demo](https://img.shields.io/badge/Live_Portal-Vercel-0f294a?style=for-the-badge&logo=vercel)](https://arya-result-portal.vercel.app)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/purigoswamiavinash2-hub/arya-result-portal)
 
 ## Screenshots
